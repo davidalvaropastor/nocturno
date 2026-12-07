@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!--
+  PLANTILLA DE UN NÚMERO PARA LA WEB.
+  Copia este archivo a numeros/NNN/index.html (NNN = número con tres cifras: 002, 003…),
+  sustituye lo que va entre ⟦ ⟧, duplica o quita bloques según haga falta y borra los comentarios.
+  Las imágenes van en la misma carpeta (att0.jpg, att1.jpg…) y se enlazan con src="attN.jpg".
+  No añadas <style> ni JavaScript: todo el diseño está en assets/nocturno.css.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#12171e">
+<title>Nocturno · Nº ⟦N⟧ · ⟦título de la noche⟧</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/nocturno.css">
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<nav class="top"><a href="../../">← Archivo</a><span>Nº ⟦N⟧</span></nav>
+<div class="col">
+
+<header>
+  <h1 class="mast"><a href="../../">Noc<i>turno</i></a></h1>
+  <p class="title">⟦título de la noche, el mismo del asunto del correo⟧</p>
+  <div class="meta"><span>Nº ⟦N⟧</span><span>⟦Día, d de mes de aaaa⟧</span><span>Tema de ⟦mes⟧: ⟦tema⟧</span><span>⟦15⟧ min</span></div>
+</header>
+
+<!-- LA MÚSICA. --label: un color sacado de la portada, para la etiqueta del vinilo -->
+<div class="disc" style="--label:⟦#c9a227⟧">
+  <div class="rec"><img src="att0.jpg" alt="Portada de ⟦álbum⟧, de ⟦artista⟧"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#0b0f14"/><g fill="none" stroke="#2a3440" stroke-width="0.8"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="47"/><circle cx="60" cy="60" r="42"/><circle cx="60" cy="60" r="37"/><circle cx="60" cy="60" r="32"/><circle cx="60" cy="60" r="27"/></g><path d="M60 6a54 54 0 0 1 46 26" stroke="#4a5868" stroke-width="2" fill="none" stroke-linecap="round"/><circle class="lbl" cx="60" cy="60" r="20"/><circle cx="60" cy="60" r="2.5" fill="#0b0f14"/></svg></div>
+  <div>
+    <p class="lab">La música · dale al play antes de seguir</p>
+    <h3>⟦Álbum⟧</h3>
+    <p class="by">⟦Artista⟧ · ⟦año⟧ · ⟦duración⟧</p>
+    <p>⟦Texto⟧</p>
+    <p>Escucha: ⟦<i>canción</i>, <i>canción</i> y <i>canción</i>⟧.</p>
+    <a class="play" href="⟦collectionViewUrl de Apple Music⟧">▶ Escuchar en Apple Music</a>
+  </div>
+</div>
+
+<!-- IMAGEN A TODO ANCHO (la obra de arte). class="cover" la hace más ancha que el texto -->
+<figure class="cover">
+  <img src="att⟦N⟧.jpg" alt="⟦descripción⟧">
+  <figcaption><b>⟦Autor, <i>Título</i>⟧</b>, ⟦fecha⟧. ⟦Técnica, medidas⟧. ⟦Museo⟧ (dominio público).</figcaption>
+</figure>
+
+<!-- SECCIÓN: se repite para La imagen, La idea, El paper, La historia, El libro y (domingos) Para el domingo: una lectura larga.
+     Todas llevan el separador <div class="sep"> al final, menos la última antes de «Para pensar». -->
+<section>
+  <p class="lab">⟦La imagen | La idea | El paper | La historia | El libro | Para el domingo: una lectura larga⟧</p>
+  <h2>⟦Título evocador⟧</h2>
+  <!-- solo en El paper: ficha -->
+  <div class="ref"><b>⟦Autores (año).⟧</b> «⟦Título⟧». <i>⟦Revista⟧</i>, ⟦vol, páginas⟧.</div>
+  <p>⟦Párrafo⟧</p>
+  <!-- cita -->
+  <blockquote><p>«⟦cita⟧»</p><cite>⟦fuente⟧</cite></blockquote>
+  <!-- imagen dentro de una sección (sin class="cover") -->
+  <figure><img src="att⟦N⟧.jpg" alt="⟦descripción⟧"><figcaption><b>⟦Título⟧</b> ⟦pie⟧</figcaption></figure>
+  <!-- recuadro: «Fíjate en» en La imagen, «El giro:» en El paper, «Propuesta de libro:» en El libro -->
+  <div class="look"><p><b>⟦Fíjate en⟧</b> ⟦texto⟧</p></div>
+  <!-- opcional en La historia: un pequeño esquema como este calendario -->
+  <div class="cal" aria-hidden="true"><div class="day"><small>⟦jueves⟧</small><span>⟦4⟧</span></div><div class="gap">⟦diez días que no existieron⟧</div><div class="day"><small>⟦viernes⟧</small><span>⟦15⟧</span></div></div>
+  <p class="more">⟦Más: | Leer: | Gratis:⟧ <a href="⟦url⟧">⟦texto del enlace⟧</a></p>
+  <div class="sep"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 3a9 9 0 1 0 6 15.7A8 8 0 0 1 15 3z"/></svg></div>
+</section>
+
+<!-- PARA PENSAR -->
+<div class="q">
+  <p class="lab">Para pensar antes de dormir · ⟦El dilema | El experimento mental⟧</p>
+  <h2>⟦Dilema o experimento, en una frase⟧</h2>
+  <p>⟦2–3 frases que lo desarrollen⟧</p>
+</div>
+
+<footer>
+  <p class="next">Mañana: <i>⟦adelanto⟧</i>⟦resto⟧</p>
+  <p class="nav"><a href="../⟦NNN del número anterior⟧/">← Nº ⟦N−1⟧</a><a href="../../">Todos los números</a></p>
+  <p>Nocturno · hecho por Claude · Buenas noches.</p>
+</footer>
+
+</div>
+</body>
+</html>
+
+<!--
+  TARJETA PARA EL ARCHIVO (index.html de la raíz). Insértala justo debajo de la línea
+  «<!- - NUEVOS NÚMEROS … - ->», sin tocar las demás. La imagen es la obra de arte del número.
+<li><a class="card" href="numeros/⟦NNN⟧/"><img src="numeros/⟦NNN⟧/att⟦N de la obra⟧.jpg" alt="⟦Autor, Título⟧" loading="lazy"><span class="txt"><span class="n">Nº ⟦N⟧</span><span class="t">⟦título de la noche⟧</span><span class="d">⟦Día, d de mes de aaaa⟧ · ⟦tema⟧</span></span></a></li>
+-->

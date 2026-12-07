@@ -1,0 +1,28 @@
+# El redactor sube cada número a una rama propia. Este flujo la fusiona en main,
+# borra la rama y lanza la publicación.
+name: Fusionar número
+on:
+  push:
+    branches-ignore: [main]
+permissions:
+  contents: write
+  actions: write
+jobs:
+  fusionar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fusionar en main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout main
+          git merge --no-edit "origin/${GITHUB_REF_NAME}"
+          git push origin main
+          git push origin --delete "${GITHUB_REF_NAME}" || true
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publicar.yml --ref main --repo "${GITHUB_REPOSITORY}"
