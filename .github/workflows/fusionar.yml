@@ -1,12 +1,11 @@
 # El redactor sube cada número a una rama propia. Este flujo la fusiona en main,
-# borra la rama y lanza la publicación.
+# y borra la rama. GitHub Pages publica main automáticamente.
 name: Fusionar número
 on:
   push:
     branches-ignore: [main]
 permissions:
   contents: write
-  actions: write
 jobs:
   fusionar:
     runs-on: ubuntu-latest
@@ -22,7 +21,3 @@ jobs:
           git merge --no-edit "origin/${GITHUB_REF_NAME}"
           git push origin main
           git push origin --delete "${GITHUB_REF_NAME}" || true
-      - name: Publicar
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run publicar.yml --ref main --repo "${GITHUB_REPOSITORY}"
